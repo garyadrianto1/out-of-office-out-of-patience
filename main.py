@@ -14,6 +14,10 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE or not 1 <= len(written) <= 160 or not written.strip():
+        raise SystemExit("entry.txt failed self-check")
 
 
 if __name__ == "__main__":
